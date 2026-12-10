@@ -1,0 +1,172 @@
+{
+  "schema": "empire-ai-routing-repair/handoff-checkpoint/1",
+  "written_at": "2026-12-10T00:00:00Z",
+  "author": "Fable (Claude), cloud session; no node access",
+  "owner_go": [
+    "EMPIRE \u2014 AI ROUTING CORRECTION AND SYSTEM REPAIR",
+    "OWNER GO \u2014 CONTINUE EMPIRE REPAIR"
+  ],
+  "standing_constraints": [
+    "live trading OFF",
+    "leverage OFF",
+    "no deletion of models/research/data/backups except owner decision 6 with preconditions",
+    "no second coordinator",
+    "MacBook Air not required",
+    "no credentials in logs/reports/GitHub",
+    "deployment only through the owner coordinator / deployment engine gates"
+  ],
+  "branches": {
+    "empire-command-hub": {
+      "branch": "claude/no-local-general-llm-20261210",
+      "head": "4524931",
+      "base": "55c7613 (production master)",
+      "commits": [
+        "b2d0cf6",
+        "e72b214",
+        "4524931"
+      ],
+      "state": "pushed; tests at baseline (27/29 groups PASS, 2 PostgreSQL-isolated groups need initdb as non-root); smoke PASSED",
+      "deploy": "Hub deployment path; no .env change required"
+    },
+    "visionary-empire": {
+      "branch": "claude/local-llm-chat-gate-20261210",
+      "head": "996b8b5",
+      "base": "ff52840 (deployed)",
+      "commits": [
+        "d6c91d7",
+        "996b8b5"
+      ],
+      "state": "pushed; tests/test_cloud_chat_backend.py 12 passed (--noconftest)",
+      "deploy": "deployment engine; needs EMPIRE_OLLAMA_CLOUD_KEY first"
+    },
+    "visionary-empire (reconcile)": {
+      "branch": "claude/control-plane-main-reconcile-20261210",
+      "head": "c324731",
+      "base": "ff52840 + main 785f2cd",
+      "commits": [
+        "c324731"
+      ],
+      "state": "pushed; clean merge, 1 file (+124, migration 068)",
+      "deploy": "proposed new main; database migration 068 is a separate authorization"
+    },
+    "trader-joe-v4": {
+      "branch": "claude/retired-fallback-model-20261210",
+      "head": "c721687",
+      "base": "9d185b1 (Node 3 HEAD, release/tj-node3-20260829)",
+      "commits": [
+        "6a4e5fe",
+        "c721687"
+      ],
+      "state": "pushed; origin-guard 12 passed; shadow suites 144/5 vs base 142/5 (same 5 env failures)",
+      "deploy": "Node 3 deployment path; 19 plists; kickstart department agents"
+    },
+    "node1-sml-training-room": {
+      "branch": "claude/quarantine-dory-trial-20261210",
+      "head": "31fe583",
+      "base": "84fd4b8",
+      "commits": [
+        "31fe583"
+      ],
+      "state": "pushed; manifest v4 parses, 10 roles, 0 llama_server",
+      "deploy": "restart com.visionary.node1.sml-serve"
+    },
+    "visionary-empire-system": {
+      "branch": "claude/empire-ai-routing-repair-20261210",
+      "head": "branch tip on origin (git log -1 claude/empire-ai-routing-repair-20261210)",
+      "base": "main 7132efd",
+      "commits": [
+        "32026d8 coordinator repair",
+        "b4f605f round-1 reports",
+        "5551aa4 round-2 handoff, review job, runbooks, patches",
+        "later: checkpoint hash fix and any Codex-finding fixes"
+      ],
+      "state": "pushed",
+      "deploy": "runbooks/NODE2-coordinator-handoff.md"
+    }
+  },
+  "completed_by_fable": [
+    "root cause of the coordinator halt (db_checks_partB result-file argument) found and fixed; clearing script written and tested on a copy of state.json",
+    "Hub: local general-purpose LLM lanes, adapters and fallbacks removed with no configuration opt-in; retired workers refused with a visible receipt",
+    "control plane: brain chat routed to Chappie's Ollama Cloud account with fail-closed preflight; local chat path and MLX backend removed; embeddings local",
+    "Trader Joe: retired glm-5.1 fallback replaced by glm-5.2 (code and 19 plists); shadow research local tier removed; smollm2 text worker quarantined",
+    "Node 1: Dory quarantined in the serving manifest",
+    "control-plane branch drift measured and reconciled on a branch (only migration 068 differed)",
+    "preservation staleness root-caused to dirty Node 3 checkouts; repair runbook",
+    "security C1-C5 re-examined: C4 rule present; C1/C3/C5 node-side runbooks; C2 fixture value never repeated",
+    "runbooks: Node 2 chat-model removal (decision 6), GUI/memory audit, dotfiles token rotation, Node 3 preservation repair, department provider verification SQL, coordinator handoff",
+    "coordinator queue: ai_routing_codex_review (analyze, codex-cli, max_rounds 0) and ai_routing_deploy_handoff inserted after db_checks_partB; review inputs staged under jobs/ai-routing-review-inputs"
+  ],
+  "pending_node_side": [
+    {
+      "step": 1,
+      "node": "Node 2",
+      "action": "runbooks/NODE2-coordinator-handoff.md (sync LAW inputs, clear escalation)",
+      "verifies": "coordinator.log: db_checks_partB PASS, ai_routing_codex_review admitted"
+    },
+    {
+      "step": 2,
+      "node": "Node 2 Hub job",
+      "action": "Codex review runs through the coordinator",
+      "verifies": "review summary 'AI-ROUTING REVIEW VERDICT: approve'; request_changes \u2192 escalation \u2192 Fable fixes \u2192 owner clears"
+    },
+    {
+      "step": 3,
+      "node": "Node 2",
+      "action": "deploy Hub branch 4524931 via the Hub deployment path",
+      "verifies": "empire.workers ollama/dory-node1 enabled=false availability=retired; ollama ps shows no chat model during a job; worker_sessions providers all cloud"
+    },
+    {
+      "step": 4,
+      "node": "Node 2",
+      "action": "store EMPIRE_OLLAMA_CLOUD_KEY (keychain/.env), deploy control-plane 996b8b5 via the deployment engine",
+      "verifies": "empire info reasoning.key_configured true; a mission records inference.cloud_chat with fingerprint f0ec6c89b5984746 and model glm-5.2"
+    },
+    {
+      "step": 5,
+      "node": "Node 3",
+      "action": "install 19 plists from c721687, kickstart department agents; apply NODE3-local-ai-micro-worker.md; kickstart ai.traderjoe.local-ai",
+      "verifies": "tj_org.ollama_route_audit only glm-5.2:cloud; gateway lanes without LOCAL_MICRO_WORKER; ollama ps on Node 3 shows no local chat model"
+    },
+    {
+      "step": 6,
+      "node": "Node 1",
+      "action": "deploy 31fe583, restart sml-serve",
+      "verifies": "GET /roles omits dory; /health manifest_version 4"
+    },
+    {
+      "step": 7,
+      "node": "Node 2",
+      "action": "runbooks/NODE2-remove-local-chat-models.md after steps 3-4 verified",
+      "verifies": "ollama list: nomic-embed-text only; rollback = ollama pull"
+    },
+    {
+      "step": 8,
+      "node": "Node 3",
+      "action": "runbooks/NODE3-preservation-repair.md",
+      "verifies": "preserve-run.sh incremental ends success; status.json stale=false alert=false"
+    },
+    {
+      "step": 9,
+      "node": "Air / owner",
+      "action": "runbooks/AIR-dotfiles-token-rotation.md; NODE2-gui-memory-audit.sh output for the GUI decision",
+      "verifies": "old token revoked; KNOWN-DEFECTS C1 closed"
+    },
+    {
+      "step": 10,
+      "node": "all",
+      "action": "collect evidence into reports/empire-ai-routing-repair-20261210/evidence/ (route audit SQL, ollama ps, coordinator log, status.json, swap/load after)",
+      "verifies": "owner report 'after' columns filled; Codex approval recorded"
+    }
+  ],
+  "resume_rules": [
+    "a resuming session reads this file, HANDOFF-CHECKPOINT.json, and the coordinator's GO_BINDING.json/state.json on Node 2; it repeats no completed step",
+    "findings from ai_routing_codex_review are resolved on the same branches (new commits), patches regenerated, this file updated, escalation cleared"
+  ],
+  "not_done_and_why": [
+    "no production verification: the cloud session cannot reach 10.13.13.2/3/4",
+    "no 'after' resource measurements",
+    "no Codex verdict yet",
+    "Node 2 model removal not executed (preconditions unverifiable from here)",
+    "C1 token not rotated (owner/Air action)"
+  ]
+}
